@@ -3,14 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3600",
     "dev:convex": "convex dev",
     "deploy:convex": "convex deploy",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3600",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p convex/tsconfig.json",
-    "import": "convex run catalogImport:run"
+    "test": "vitest run",
+    "promote": "node scripts/promote-admin.mjs",
+    "seed:demo": "convex run catalogImport:demoSeed",
+    "seed:categories": "convex run catalogImport:taxonomy",
+    "seed:remove-demo": "convex run catalogImport:removeDemo"
   },
   "dependencies": {
     "@convex-dev/better-auth": "^0.13.0",

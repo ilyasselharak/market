@@ -129,13 +129,15 @@ export const DEFAULT_SEO: SeoSettingsValues = {
   sdBreadcrumbs: true,
   sdProduct: true,
   sdItemList: true,
-  sdShipping: true,
+  // Off until the shop states its delivery delays and return policy (Admin → SEO): no promise is
+  // published in structured data that the shop has not made.
+  sdShipping: false,
   shippingHandlingMin: 0,
-  shippingHandlingMax: 1,
-  shippingTransitMin: 1,
-  shippingTransitMax: 3,
-  sdReturnPolicy: true,
-  returnDays: 7,
+  shippingHandlingMax: 0,
+  shippingTransitMin: 0,
+  shippingTransitMax: 0,
+  sdReturnPolicy: false,
+  returnDays: 0,
   returnFees: "",
   returnMethod: "",
 };

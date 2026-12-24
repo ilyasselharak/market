@@ -27,7 +27,7 @@ import { keywordList, productJsonLd, urlFor } from "@/lib/seo";
 import { localizedMetadata } from "@/lib/seo-server";
 import { imageUrl } from "@/lib/images";
 import { discountPercent, formatPrice } from "@/lib/money";
-import { cn, truncate } from "@/lib/utils";
+import { truncate } from "@/lib/utils";
 
 type Spec = { label: string; value: string };
 

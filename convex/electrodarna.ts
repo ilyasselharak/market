@@ -164,7 +164,7 @@ export const createClone = internalMutation({
     const text = splitSpecs(p.description);
     const fields = {
       name: p.name.slice(0, 160),
-      slug: await unique(slugify(p.slug || p.name) || "produit", "by_slug"),
+      slug: await unique(slugify(p.name || p.slug) || "produit", "by_slug"),
       sku: await unique(`ED-${p.id.slice(-8).toUpperCase()}`, "by_sku"),
       description: text.description,
       price,

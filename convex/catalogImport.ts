@@ -73,7 +73,7 @@ export const insertDemo = internalMutation({
         const slug = slugify(name);
         brandId = (await ctx.db.query("brands").withIndex("by_slug", (q) => q.eq("slug", slug)).first())?._id ?? (await ctx.db.insert("brands", { name, slug, isActive: true, updatedAt: Date.now() }));
       }
-      let slug = slugify(p.slug || p.name).slice(0, 90) || sku.toLowerCase();
+      let slug = slugify(p.name).slice(0, 90) || sku.toLowerCase();
       if (await ctx.db.query("products").withIndex("by_slug", (q) => q.eq("slug", slug)).first()) slug = `${slug}-${sku.slice(-4).toLowerCase()}`;
       const price = Math.round(p.price * 100);
       const compare = p.compareAtPrice ? Math.round(p.compareAtPrice * 100) : undefined;

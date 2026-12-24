@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useMounted } from "@/hooks/use-mounted";
 import { useBudgetMemory } from "@/hooks/use-saved-products";
 import { Link, useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/fmt";
@@ -15,16 +16,14 @@ import { Receipt } from "./receipt";
 /** "Ce qui va avec dans votre budget": the product plus products of its room, within a chosen budget. */
 export function GoesWith({ product, pool, defaultAmount, categoryNames }: { product: PoolItem; pool: PoolItem[]; defaultAmount: number; categoryNames: Record<string, string> }) {
   const { t, locale } = useI18n();
+  const mounted = useMounted();
   const remembered = useBudgetMemory((s) => s.amount);
-  const [amount, setAmount] = useState(defaultAmount);
+  const [chosen, setAmount] = useState<number | null>(null);
+  // The shopper's own choice, else their last budget when it leaves room for more than this product.
+  const amount = chosen ?? (mounted && remembered && remembered * 100 > product.price * 1.2 ? remembered : defaultAmount);
   const [swaps, setSwaps] = useState<Record<string, Combination<PoolItem>>>({});
   const [marked, setMarked] = useState<string | null>(null);
   const room = roomOfCategory(product.category);
-
-  // The shopper's last budget wins when it leaves room for more than this product.
-  useEffect(() => {
-    if (remembered && remembered * 100 > product.price * 1.2) setAmount(remembered);
-  }, [remembered, product.price]);
 
   const amounts = useMemo(() => {
     const list = LANDING_AMOUNTS.filter((a) => a * 100 > product.price * 1.15).slice(0, 4) as number[];
