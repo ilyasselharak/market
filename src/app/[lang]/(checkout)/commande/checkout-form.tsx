@@ -60,7 +60,7 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
         phone: z.string().trim().refine((v) => PHONE_RE.test(v.replace(/[\s.-]/g, "")), t.checkout.errors.phone),
         email: z.union([z.literal(""), z.email(t.checkout.errors.email)]).optional(),
         city: z.string().trim().min(2, t.checkout.errors.city).max(80),
-        address: z.string().trim().min(8, t.checkout.errors.address).max(300),
+        address: z.string().trim().max(300),
         note: z.string().max(500).optional(),
         website: z.string().optional(),
       }),
@@ -192,14 +192,14 @@ export function CheckoutForm({ defaults, config, whatsapp }: { defaults: { fullN
                 ) : quote && quote.shippingFee !== null ? (
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden />
-                    <span className="font-medium">{quote.shippingFee === 0 ? t.checkout.deliveryFree : fmt(t.checkout.deliveryFee, { fee: price(quote.shippingFee) })}</span>
+                    <span className="font-medium">{quote.shippingFee === 0 ? (quote.delivery.feeKnown ? t.checkout.deliveryFree : t.checkout.feeByPhone) : fmt(t.checkout.deliveryFee, { fee: price(quote.shippingFee) })}</span>
                     {eta ? <span className="text-muted-foreground">{fmt(t.checkout.deliveryTime, { time: eta })}</span> : null}
                   </p>
                 ) : null}
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="address">{t.checkout.address} *</Label>
+              <Label htmlFor="address">{t.checkout.address}</Label>
               <Textarea id="address" rows={2} autoComplete="street-address" placeholder={t.checkout.addressPlaceholder} className="rounded-md text-base md:text-base" aria-invalid={!!errors.address} aria-describedby="err-address" {...form.register("address")} />
               <FieldError id="err-address" message={errors.address?.message} />
             </div>

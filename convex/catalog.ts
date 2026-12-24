@@ -421,6 +421,7 @@ export const budgetPool = query({
           category: cat.slug,
           brand: p.brandId ? (brands.get(p.brandId)?.name ?? null) : null,
           inStock: p.stock > 0,
+          maxQuantity: Math.min(p.stock, 10),
           image: img ? { key: img.key, alt: img.alt ?? null } : null,
           salesCount: p.salesCount,
         };

@@ -2,7 +2,7 @@
 
 import Image, { type ImageLoader, type ImageProps } from "next/image";
 import { ImageIcon } from "lucide-react";
-import { cutoutUrl, imageUrl, isLocalImage } from "@/lib/images";
+import { cutoutUrl, imageUrl, isLocalImage, isRemoteUrl } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
 const loader: ImageLoader = ({ src, width, quality }) => imageUrl(src, width, quality ?? 80);
@@ -23,5 +23,7 @@ export function StoreImage({ imageKey, alt, className, cutout, ...props }: Props
       </div>
     );
   }
+  // Demo photos (full URLs) are shown as they are: no resizing service in front of them.
+  if (isRemoteUrl(imageKey)) return <Image unoptimized src={imageKey} alt={alt ?? ""} className={cn("mix-blend-multiply", className)} {...props} />;
   return <Image loader={cutout ? cutoutLoader : loader} src={imageKey} alt={alt ?? ""} className={cn(cutout && !isLocalImage(imageKey) && "mix-blend-multiply", className)} {...props} />;
 }

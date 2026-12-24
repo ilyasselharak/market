@@ -3,20 +3,14 @@
 import { StoreImage } from "@/components/shared/store-image";
 import { AddToCartButton } from "@/components/store/add-to-cart-button";
 import { FactInline } from "@/components/store/facts";
-import { FitLine } from "@/components/store/fit";
-import { ListButton } from "@/components/store/list-button";
 import { Price } from "@/components/store/price";
 import { Link, useI18n } from "@/i18n/client";
 import { localName } from "@/i18n/config";
-import { fmt } from "@/i18n/fmt";
 import { discountPercent } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import type { ProductCard as ProductCardData } from "@convex/lib/products";
 
-/** Products at or under this stock show "Only N left" (real stock, never invented urgency). */
-const LOW_STOCK = 3;
-
-/** Photo, name, who it suits, the figures, the price, then "my list" beside "add to cart". */
+/** Photo, name, the figures, the price and "add to cart". No stock counter is ever shown. */
 export function ProductCard({ product, priority }: { product: ProductCardData; priority?: boolean }) {
   const { t, locale } = useI18n();
   const name = localName(locale, product);
@@ -36,23 +30,21 @@ export function ProductCard({ product, priority }: { product: ProductCardData; p
           className={cn("object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03] sm:p-7", soldOut && "opacity-45")}
           priority={priority}
         />
-        {off ? <span dir="ltr" className="price absolute start-2.5 top-2.5 rounded-full bg-ink px-2.5 py-1.5 text-sm font-bold leading-none text-ink-foreground">-{off}%</span> : null}
+        {off ? <span dir="ltr" className="price absolute start-2.5 top-2.5 rounded bg-ink px-2 py-1 text-sm font-bold leading-none text-ink-foreground">-{off}%</span> : null}
       </div>
       <div className="flex min-w-0 flex-1 flex-col pt-3">
         <h3 className="line-clamp-3 font-sans text-[15px] font-semibold leading-5 tracking-normal sm:line-clamp-2 sm:min-h-10">
           <Link href={`/produit/${product.slug}`} prefetch={false} className="after:absolute after:inset-0 after:rounded-md group-hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring">{name}</Link>
         </h3>
-        <FitLine fit={product.fit} className="mt-2" />
         <FactInline facts={product.facts} className="mt-1" />
         <div className="mt-auto pt-2.5">
           <Price price={product.price} compareAtPrice={product.compareAtPrice} size="sm" />
-          {soldOut ? <p className="text-[13px] text-muted-foreground">{t.common.outOfStock}</p> : product.stock <= LOW_STOCK ? <p className="text-[13px] font-medium text-destructive">{fmt(t.product.lowStock, { count: product.stock })}</p> : null}
+          {soldOut ? <p className="text-[13px] text-muted-foreground">{t.common.outOfStock}</p> : null}
           <div className="relative z-10 mt-2.5 flex gap-2">
-            <ListButton product={product} name={name} className="min-w-0 flex-1" />
             {soldOut ? null : (
               <AddToCartButton
-                variant="icon"
-                className="shrink-0 bg-primary text-primary-foreground hover:bg-brand-strong"
+                variant="full"
+                className="h-10 flex-1 bg-primary text-primary-foreground hover:bg-brand-strong"
                 product={{ productId: product.id, slug: product.slug, name, price: product.price, imageKey: first?.key ?? null, maxQuantity: product.stock }}
               />
             )}

@@ -4,7 +4,6 @@ import type { FunctionReturnType } from "convex/server";
 import { api } from "@convex/_generated/api";
 import { buildSafe, isBuilding } from "@/lib/build-safe";
 import { publicQuery } from "@/lib/convex";
-import { needOf, type ListItem } from "@/lib/list";
 import { logger } from "@/lib/logger";
 import { TAGS } from "@/server/cache";
 import { listProductsCached, navCategoriesCached, type ProductCardData } from "@/server/queries/catalog";
@@ -58,7 +57,6 @@ export async function getProductCards(ids: string[]): Promise<ProductCardData[]>
       brand: null,
       category: null,
       facts: [],
-      fit: null,
       images: p.images.map((i) => ({ key: i.key, alt: null, altAr: null, width: null, height: null })),
     }));
   }
@@ -88,30 +86,25 @@ export const getCategoryCovers = buildSafe(
   ),
 );
 
-const loadCards = buildSafe(
-  "listItems",
+export type BudgetPoolItem = FunctionReturnType<typeof api.catalog.budgetPool>[number];
+
+/** Every product the budget search may propose (ACTIVE, in stock, in a category). */
+export const getBudgetPool = buildSafe(
+  "budgetPool",
   unstable_cache(
-    async () => {
+    async (): Promise<BudgetPoolItem[]> => {
       try {
-        return await publicQuery(api.catalog.listItems, {});
+        return await publicQuery(api.catalog.budgetPool, {});
       } catch (err) {
         if (isBuilding()) throw err;
-        logger.warn("list query unavailable", { err: String(err) });
+        logger.warn("budget pool unavailable", { err: String(err) });
         return [];
       }
     },
-    ["list-items", V],
+    ["budget-pool", V],
     CACHE,
   ),
 );
-
-/** Products on sale now, reduced to what the list builder needs in the browser. */
-export async function getListItems(): Promise<ListItem[]> {
-  return (await loadCards()).map((p) => ({ id: p.id, slug: p.slug, name: p.name, nameAr: p.nameAr, price: p.price, stock: p.stock, image: p.images[0]?.key ?? null, need: needOf(p), fit: p.fit }));
-}
-
-/** Same products as full cards. */
-export const getStockCards = loadCards;
 
 /** Brands ranked by number of active products (from the catalog facets), with their logos. */
 export const getBrandRanking = buildSafe(

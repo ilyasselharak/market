@@ -65,7 +65,7 @@ export const create = mutation({
     const city = a.city.trim();
     if (fullName.length < 3 || fullName.length > 100) fail("Nom invalide.");
     if (!PHONE.test(a.phone)) fail("Numéro de téléphone marocain invalide.");
-    if (address.length < 8 || address.length > 300 || city.length < 2 || city.length > 80) fail("Adresse invalide.");
+    if (address.length > 300 || city.length < 2 || city.length > 80) fail("Adresse invalide.");
     if ((a.email?.length ?? 0) > 200 || (a.note?.length ?? 0) > 500) fail("Texte trop long.");
     const since = Date.now() - WINDOW_MS;
     const latest = await ctx.db.query("orders").order("desc").take(MAX_ORDERS_PER_WINDOW);
@@ -121,7 +121,7 @@ export const create = mutation({
       accessToken,
       updatedAt: Date.now(),
     });
-    await ctx.db.insert("orderEvents", { orderId, status: "PENDING", message: "Commande passée sur le site" });
+    await ctx.db.insert("orderEvents", { orderId, status: "PENDING", message: delivery.feeKnown ? "Commande passée sur le site" : "Commande passée sur le site (frais de livraison à confirmer par téléphone)" });
 
     for (const p of products) {
       const q = qty.get(p._id)!;

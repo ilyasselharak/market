@@ -39,6 +39,8 @@ export function OrderSummary({ quote, loading }: { quote?: CartQuote; loading?: 
           <dd className="text-end price whitespace-nowrap">
             {quote.shippingFee === null ? (
               <span className="text-muted-foreground">{d.cityChosen && !d.deliverable ? "—" : t.cart.shippingAtCheckout}</span>
+            ) : quote.shippingFee === 0 && !d.feeKnown ? (
+              <span className="text-muted-foreground">{t.checkout.feeByPhone}</span>
             ) : quote.shippingFee === 0 ? (
               <span className="font-medium text-success">{t.cart.free}</span>
             ) : (

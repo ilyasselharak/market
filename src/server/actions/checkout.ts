@@ -75,7 +75,8 @@ export type CartQuote = {
   shippingFee: number | null;
   total: number;
   freeShippingThreshold: number;
-  delivery: { cityChosen: boolean; deliverable: boolean; cod: boolean; eta: { min: number; max: number } | null };
+  /** feeKnown false: no fee set by the shop yet, it is confirmed by phone (never shown as free). */
+  delivery: { cityChosen: boolean; deliverable: boolean; feeKnown: boolean; cod: boolean; eta: { min: number; max: number } | null };
 };
 
 /**
@@ -106,6 +107,6 @@ export async function quoteCart(items: { productId: string; quantity: number }[]
     shippingFee,
     total: subtotal + (shippingFee ?? 0),
     freeShippingThreshold: d.zone?.freeThreshold ?? cfg.freeShippingThreshold,
-    delivery: { cityChosen, deliverable: d.deliverable, cod: d.cod, eta: d.eta },
+    delivery: { cityChosen, deliverable: d.deliverable, feeKnown: d.feeKnown, cod: d.cod, eta: d.eta },
   };
 }

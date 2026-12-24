@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgePercent, ChevronRight, ListChecks, Menu, Package, Phone, Search as SearchIcon, User } from "lucide-react";
+import { BadgePercent, ChevronRight, Wallet, Menu, Package, Phone, Search as SearchIcon, User } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CategoryIcon } from "@/components/shared/category-icon";
@@ -68,7 +68,7 @@ export function MobileMenu({ categories, phone }: { categories: MenuCategory[]; 
           {[
             { href: "/promotions", label: t.header.promotions, icon: BadgePercent },
             { href: "/recherche", label: t.header.allProducts, icon: SearchIcon },
-            { href: "/liste", label: t.list.title, icon: ListChecks },
+            { href: "/budget/10000/toute-la-maison", label: t.budget.short, icon: Wallet },
             { href: "/suivi-commande", label: t.header.trackOrder, icon: Package },
             { href: "/compte", label: t.header.account, icon: User },
           ].map(({ href, label, icon: Icon }) => (

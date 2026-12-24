@@ -80,7 +80,7 @@ export type SeoSettingsValues = {
 export const DEFAULT_SEO: SeoSettingsValues = {
   siteName: "Market Electro",
   defaultTitle: "Market Electro : électroménager au Maroc selon votre budget",
-  defaultDescription: "Donnez votre budget et la taille du foyer : la liste d'électroménager se compose toute seule, en stock et au prix du jour. Livraison au Maroc, paiement à la réception.",
+  defaultDescription: "Dites combien vous voulez mettre et pour quelle pièce : Market Electro propose des combinaisons d'électroménager qui tiennent dans votre budget. Prix du jour en dirhams, paiement à la livraison.",
   defaultKeywords: "",
   canonicalBaseUrl: "",
   robotsIndex: true,

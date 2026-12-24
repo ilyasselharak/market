@@ -1,9 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Home, LayoutGrid, ListChecks, ShoppingCart, User } from "lucide-react";
+import { Home, LayoutGrid, ShoppingCart, User, Wallet } from "lucide-react";
 import { cartCount, useCart } from "@/hooks/use-cart";
-import { listCount, useList, useStoreUi } from "@/hooks/use-saved-products";
+import { useBudgetMemory, useStoreUi } from "@/hooks/use-saved-products";
+import { budgetPath } from "@/lib/budget/rooms";
 import { useMounted } from "@/hooks/use-mounted";
 import { Link, useI18n } from "@/i18n/client";
 import { splitLocale } from "@/i18n/config";
@@ -14,7 +15,7 @@ function Dot({ active }: { active: boolean }) {
 }
 
 /**
- * Mobile bottom navigation: Home, Categories, My list, Cart, Account. Hidden from lg up, and on
+ * Mobile bottom navigation: Home, Categories, My budget, Cart, Account. Hidden from lg up, and on
  * product pages where the sticky purchase bar takes its place.
  */
 export function BottomNav() {
@@ -24,8 +25,8 @@ export function BottomNav() {
   const lines = useCart((s) => s.lines);
   const openCart = useCart((s) => s.open);
   const setMenuOpen = useStoreUi((s) => s.setMenuOpen);
-  const listed = useList(listCount);
-  const inList = mounted ? listed : 0;
+  const memory = useBudgetMemory();
+  const budgetHref = mounted && memory.amount ? budgetPath(memory.amount, memory.room ?? "cuisine") : "/";
   const count = mounted ? cartCount(lines) : 0;
 
   const item = "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap text-xs font-medium max-[359px]:text-[10.5px] max-[359px]:tracking-tight";
@@ -47,13 +48,10 @@ export function BottomNav() {
           </button>
         </li>
         <li className="relative flex flex-1 justify-center">
-          <Dot active={path.startsWith("/liste")} />
-          <Link href="/liste" className={cn(item, tone(path.startsWith("/liste")))}>
-            <span className="relative">
-              <ListChecks className="size-5.5" aria-hidden />
-              {inList ? <span className="price absolute -end-2.5 -top-1.5 flex min-w-4.5 items-center justify-center rounded-full bg-fluo px-1 text-[10px] font-bold leading-4.5">{inList}</span> : null}
-            </span>
-            {t.list.title}
+          <Dot active={path.startsWith("/budget")} />
+          <Link href={budgetHref} className={cn(item, tone(path.startsWith("/budget")))}>
+            <Wallet className="size-5.5" aria-hidden />
+            {t.budget.short}
           </Link>
         </li>
         <li className="relative flex flex-1 justify-center">

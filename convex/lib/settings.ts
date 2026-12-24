@@ -9,8 +9,10 @@ export const DEFAULT_SETTINGS = {
   whatsapp: "",
   email: "",
   address: "",
-  shippingFee: 3000,
-  freeShippingThreshold: 100000,
+  // No fee and no free-delivery threshold until the shop sets them (Admin → Paramètres / Livraison):
+  // the checkout then says the fee is confirmed by phone, never "free".
+  shippingFee: 0,
+  freeShippingThreshold: 0,
 };
 
 export type StoreSettings = Omit<Doc<"settings">, "_id" | "_creationTime" | "updatedAt" | "announcement" | "facebookUrl" | "instagramUrl" | "tiktokUrl" | "codEnabled" | "acceptUnlistedCities"> & {

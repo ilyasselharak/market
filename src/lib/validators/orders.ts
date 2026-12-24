@@ -6,7 +6,7 @@ export const checkoutSchema = z.object({
   phone: moroccanPhone,
   email: z.union([z.literal(""), z.email("Email invalide")]).optional(),
   city: z.string().trim().min(2, "Ville requise").max(80),
-  address: z.string().trim().min(8, "Adresse trop courte").max(300),
+  address: z.string().trim().max(300),
   note: z.string().trim().max(500).optional(),
   items: z
     .array(z.object({ productId: z.string().min(1), quantity: z.number().int().min(1).max(10) }))

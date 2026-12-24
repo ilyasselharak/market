@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, LayoutDashboard, Package, Settings, ShoppingCart, Tags, Users, Warehouse, Award, ExternalLink, Link2, SearchCheck, Truck, MessageCircleQuestion, LayoutTemplate } from "lucide-react";
+import { Boxes, LayoutDashboard, Package, Settings, ShoppingCart, Tags, Users, Warehouse, Award, ExternalLink, Link2, SearchCheck, Truck, MessageCircleQuestion, LayoutTemplate, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -14,6 +14,7 @@ const NAV = [
   { href: "/admin/brands", label: "Marques", icon: Award },
   { href: "/admin/inventory", label: "Stock", icon: Warehouse },
   { href: "/admin/livraison", label: "Livraison & paiement", icon: Truck },
+  { href: "/admin/budget-pages", label: "Pages budget", icon: Wallet, adminOnly: true },
   { href: "/admin/faq", label: "FAQ", icon: MessageCircleQuestion },
   { href: "/admin/seo", label: "SEO", icon: SearchCheck },
   { href: "/admin/electrodarna", label: "Electro Darna", icon: Link2 },

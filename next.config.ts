@@ -54,6 +54,10 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "1mb" },
   },
+  async rewrites() {
+    // IndexNow key file: /<key>.txt → answered only when it matches INDEXNOW_KEY (src/server/indexnow.ts).
+    return [{ source: "/:filename([a-zA-Z0-9-]{8,128}).txt", destination: "/api/indexnow/key?filename=:filename" }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

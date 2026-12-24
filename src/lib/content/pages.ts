@@ -15,15 +15,15 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
     sections: [
       {
         body: [
-          "Market Electro est une boutique en ligne d'électroménager au Maroc. Elle part d'une question que tout le monde se pose en s'installant : avec mon budget, qu'est-ce que je peux avoir ? Vous indiquez une somme et le nombre de personnes à la maison, le site compose la liste avec des appareils en stock, et vous la modifiez, la partagez ou la commandez.",
+          "Market Electro est une boutique en ligne d'électroménager au Maroc. Elle part de votre somme : vous dites combien vous voulez mettre et pour quelle pièce, et le site vous montre les appareils et les combinaisons qui tiennent dans ce budget, avec le total et ce qui reste. Vous changez un appareil si vous voulez, puis vous commandez toute la combinaison.",
         ],
       },
       {
         heading: "Nos engagements",
         body: [
-          "Des produits neufs, avec la durée de garantie indiquée sur la fiche lorsqu'elle est connue.",
+          "La durée de garantie indiquée sur la fiche lorsqu'elle est connue.",
           "Des prix transparents, affichés TTC en dirhams.",
-          "La livraison partout au Maroc et le paiement à la livraison.",
+          "La livraison à domicile et le paiement à la livraison.",
           "Un service client joignable par téléphone et WhatsApp, avant et après l'achat.",
         ],
       },
@@ -31,38 +31,29 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
   },
   "livraison-retours": {
     title: "Livraison & retours",
-    metaTitle: "Livraison au Maroc, paiement et retours",
-    description: "Livraison dans toutes les villes du Maroc en 24 à 72 h, paiement en espèces à la livraison, retours et remboursement sous 7 jours, garantie : nos conditions.",
+    metaTitle: "Livraison, paiement à la livraison et retours",
+    description: "Comment se passent la livraison, le paiement à la livraison et les retours chez Market Electro.",
     sections: [
       {
         heading: "Livraison",
         body: [
-          "Nous livrons dans toutes les villes du Maroc. Comptez 24 à 48 h pour Casablanca, Rabat et les grandes villes, et 48 à 72 h pour les autres villes.",
-          "Les frais de livraison sont de {shippingFee}, et la livraison est offerte dès {freeShippingThreshold} d'achat. Le montant exact est affiché dans le panier avant la validation de votre commande.",
-          "Après votre commande, un conseiller vous appelle pour confirmer l'adresse et le créneau de livraison.",
+          "Les frais et les délais dépendent de votre ville. Quand ils sont connus, ils s'affichent avant de confirmer la commande ; sinon, ils vous sont donnés par téléphone avant l'envoi.",
+          "Après votre commande, notre équipe vous appelle pour confirmer les appareils, l'adresse et le jour de livraison.",
         ],
       },
       {
         heading: "Paiement",
-        body: ["Le paiement s'effectue en espèces à la livraison. Vérifiez votre colis en présence du livreur avant de payer."],
+        body: ["Le paiement se fait en espèces à la livraison. Vérifiez votre colis devant le livreur avant de payer."],
       },
       {
-        heading: "Retours et échanges",
+        heading: "Retours",
         body: [
-          "Vous disposez de 7 jours après réception pour nous retourner un produit : s'il est endommagé, s'il ne correspond pas à votre commande, ou si vous avez simplement changé d'avis.",
-          "Le produit doit être retourné non utilisé, dans son emballage d'origine et complet (accessoires et notices compris). Les frais de retour sont à la charge du client.",
-          "Pour faire un retour, contactez notre service client par téléphone ou WhatsApp en indiquant votre numéro de commande.",
-          "Produit endommagé ou non conforme : une fois le produit reçu et vérifié, nous l'échangeons contre le même article ou un article équivalent.",
-          "Changement d'avis (droit de rétractation) : une fois le produit reçu et vérifié, nous vous remboursons le montant payé dans un délai maximum de 15 jours, selon le moyen convenu avec notre service client.",
+          "Vous bénéficiez du droit de rétractation prévu par la loi n° 31-08 sur la protection du consommateur. Pour un retour, contactez-nous avec votre numéro de commande : les conditions vous sont expliquées par téléphone.",
         ],
       },
       {
         heading: "Garantie",
-        body: ["La durée de garantie est indiquée sur la fiche de chaque produit lorsqu'elle est connue. Si elle n'y figure pas, demandez-la à notre équipe avant de commander."],
-      },
-      {
-        heading: "Service client",
-        body: ["Notre équipe vous répond pour suivre une livraison, organiser un retour ou poser une question sur un produit."],
+        body: ["La garantie est indiquée sur la fiche du produit quand elle est connue. Sinon, demandez-la avant de commander."],
       },
     ],
   },
@@ -99,7 +90,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
         body: [
           "Les données collectées lors de votre commande (nom, téléphone, adresse, email) sont utilisées uniquement pour traiter et livrer votre commande et assurer le service après-vente.",
           "Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification et d'opposition.",
-          "Vos données ne sont jamais vendues à des tiers.",
+          "Vos données ne sont pas vendues à des tiers.",
         ],
       },
     ],
@@ -117,15 +108,15 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
     sections: [
       {
         body: [
-          "ماركت إلكترو متجر إلكتروني للأجهزة المنزلية في المغرب. ينطلق من سؤال يطرحه كل من يجهز بيته: ماذا يمكنني أن أشتري بميزانيتي؟ تحدد المبلغ وعدد الأشخاص، فيقترح الموقع لائحة من أجهزة متوفرة، ثم تعدلها أو تشاركها أو تطلبها.",
+          "ماركت إلكترو متجر إلكتروني للأجهزة المنزلية في المغرب. ينطلق من مبلغك: تقول كم تريد أن تصرف ولأي غرفة، فيعرض لك الموقع الأجهزة والمجموعات التي تدخل في هذه الميزانية، مع المجموع والباقي. تغيّر جهازاً إن أردت، ثم تطلب المجموعة كاملة.",
         ],
       },
       {
         heading: "التزاماتنا",
         body: [
-          "منتجات جديدة، مع ذكر مدة الضمان في صفحة المنتج عندما تكون معروفة.",
+          "مدة الضمان مذكورة في صفحة المنتج عندما تكون معروفة.",
           "أسعار واضحة، معروضة بالدرهم وشاملة للضرائب.",
-          "التوصيل لجميع مدن المغرب والدفع عند الاستلام.",
+          "التوصيل إلى المنزل والدفع عند الاستلام.",
           "خدمة عملاء متاحة عبر الهاتف وواتساب، قبل الشراء وبعده.",
         ],
       },
@@ -133,38 +124,29 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   },
   "livraison-retours": {
     title: "التوصيل والإرجاع",
-    metaTitle: "التوصيل في المغرب، الدفع والإرجاع",
-    description: "التوصيل لجميع مدن المغرب في 24 إلى 72 ساعة، الدفع نقداً عند الاستلام، الإرجاع واسترداد المبلغ خلال 7 أيام والضمان: تعرّفوا على شروطنا.",
+    metaTitle: "التوصيل والدفع عند الاستلام والإرجاع",
+    description: "كيف يتم التوصيل والدفع عند الاستلام والإرجاع لدى ماركت إلكترو.",
     sections: [
       {
         heading: "التوصيل",
         body: [
-          "نوصل إلى جميع مدن المغرب. احتسبوا من 24 إلى 48 ساعة للدار البيضاء والرباط والمدن الكبرى، ومن 48 إلى 72 ساعة لباقي المدن.",
-          "مصاريف التوصيل {shippingFee}، والتوصيل مجاني ابتداءً من {freeShippingThreshold} من المشتريات. يظهر المبلغ الدقيق في السلة قبل تأكيد طلبكم.",
-          "بعد طلبكم، يتصل بكم أحد مستشارينا لتأكيد العنوان وموعد التوصيل.",
+          "المصاريف والمدة تختلف حسب مدينتك. عندما تكون معروفة تظهر قبل تأكيد الطلب، وإلا نخبرك بها عبر الهاتف قبل الإرسال.",
+          "بعد طلبك، يتصل بك فريقنا لتأكيد الأجهزة والعنوان ويوم التوصيل.",
         ],
       },
       {
         heading: "الدفع",
-        body: ["يتم الدفع نقداً عند الاستلام. تحققوا من طردكم بحضور موظف التوصيل قبل الدفع."],
+        body: ["الدفع نقداً عند الاستلام. تحقق من طردك أمام عامل التوصيل قبل الدفع."],
       },
       {
-        heading: "الإرجاع والاستبدال",
+        heading: "الإرجاع",
         body: [
-          "لديكم 7 أيام بعد الاستلام لإرجاع منتج: إذا كان متضرراً، أو غير مطابق لطلبكم، أو إذا غيّرتم رأيكم ببساطة.",
-          "يجب إرجاع المنتج غير مستعمل، في علبته الأصلية وكاملاً (مع الملحقات ودليل الاستعمال). مصاريف الإرجاع على عاتق الزبون.",
-          "للقيام بالإرجاع، اتصلوا بخدمة العملاء عبر الهاتف أو واتساب مع ذكر رقم الطلب.",
-          "منتج متضرر أو غير مطابق: بعد استلام المنتج والتحقق منه، نستبدله بنفس المنتج أو بمنتج مماثل.",
-          "تغيير الرأي (حق التراجع): بعد استلام المنتج والتحقق منه، نرد لكم المبلغ المدفوع في أجل أقصاه 15 يوماً، بالطريقة المتفق عليها مع خدمة العملاء.",
+          "تستفيد من حق التراجع المنصوص عليه في القانون رقم 31-08 المتعلق بحماية المستهلك. للإرجاع، تواصل معنا برقم طلبك: نشرح لك الشروط عبر الهاتف.",
         ],
       },
       {
         heading: "الضمان",
-        body: ["تُذكر مدة الضمان في صفحة كل منتج عندما تكون معروفة. إذا لم تكن مذكورة، اسألوا فريقنا عنها قبل الطلب."],
-      },
-      {
-        heading: "خدمة العملاء",
-        body: ["يجيبكم فريقنا لتتبع التوصيل أو ترتيب إرجاع أو الاستفسار عن منتج."],
+        body: ["الضمان مذكور في صفحة المنتج عندما يكون معروفاً، وإلا اسأل عنه قبل الطلب."],
       },
     ],
   },

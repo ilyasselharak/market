@@ -35,7 +35,7 @@ export async function Footer() {
   const link = "inline-block py-1 underline-offset-4 hover:underline";
   const wa = waHref(settings.whatsapp);
   const tel = telHref(settings.phone);
-  const promises = [settings.freeShippingThreshold > 0 ? fmt(t.home.heroNoteFree, { amount: formatPrice(settings.freeShippingThreshold, locale) }) : t.trust.deliveryTitle, settings.codEnabled ? t.trust.codTitle : null].filter((p): p is string => Boolean(p));
+  const promises = [settings.freeShippingThreshold > 0 ? fmt(t.product.deliveryFreeText, { amount: formatPrice(settings.freeShippingThreshold, locale) }) : t.trust.deliveryTitle, settings.codEnabled ? t.trust.codTitle : null].filter((p): p is string => Boolean(p));
   const social = ([["Facebook", settings.facebookUrl], ["Instagram", settings.instagramUrl], ["TikTok", settings.tiktokUrl]] as const).filter(([, url]) => url);
   return (
     <footer className="bg-lilas text-[15px]">
@@ -50,7 +50,7 @@ export async function Footer() {
         </Column>
         <Column title={t.footer.help}>
           <ul>
-            {[["/suivi-commande", t.footer.trackOrder], ["/livraison-retours", t.footer.shipping], ["/promotions", t.header.promotions], ["/liste", t.list.title]].map(([href, label]) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}
+            {[["/suivi-commande", t.footer.trackOrder], ["/livraison-retours", t.footer.shipping], ["/promotions", t.header.promotions], ["/budget/10000/toute-la-maison", t.budget.short]].map(([href, label]) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}
           </ul>
         </Column>
         <Column title={t.brand.name}>

@@ -23,8 +23,8 @@ export type DeliveryConfig = {
 };
 
 export type DeliveryResult =
-  | { deliverable: true; fee: number; cod: boolean; eta: { min: number; max: number } | null; zone: DeliveryZone | null }
-  | { deliverable: false; fee: null; cod: false; eta: null; zone: null };
+  | { deliverable: true; fee: number; feeKnown: boolean; cod: boolean; eta: { min: number; max: number } | null; zone: DeliveryZone | null }
+  | { deliverable: false; fee: null; feeKnown: false; cod: false; eta: null; zone: null };
 
 /** "Fès", "fes ", "FES" → "fes"; "Ksar El Kébir" → "ksar el kebir". */
 export function normalizeCity(city: string) {
@@ -38,13 +38,16 @@ export function findZone(zones: DeliveryZone[], city: string) {
 
 export function deliveryFor(cfg: DeliveryConfig, city: string, subtotal: number): DeliveryResult {
   const zone = city.trim() ? findZone(cfg.zones, city) : null;
-  if (!zone && !cfg.acceptUnlistedCities && cfg.zones.length > 0) return { deliverable: false, fee: null, cod: false, eta: null, zone: null };
+  if (!zone && !cfg.acceptUnlistedCities && cfg.zones.length > 0) return { deliverable: false, fee: null, feeKnown: false, cod: false, eta: null, zone: null };
   const threshold = zone?.freeThreshold ?? cfg.freeShippingThreshold;
   const base = zone ? zone.fee : cfg.defaultFee;
   const fee = subtotal === 0 || (threshold > 0 && subtotal >= threshold) ? 0 : base;
+  // A fee of 0 is "free" only when the shop set it (a zone, a default fee, or a reached threshold).
+  const feeKnown = Boolean(zone) || base > 0 || (threshold > 0 && subtotal >= threshold);
   return {
     deliverable: true,
     fee,
+    feeKnown,
     cod: cfg.codEnabled && (zone ? zone.codAvailable : true),
     eta: zone ? { min: zone.etaMinDays, max: zone.etaMaxDays } : null,
     zone,

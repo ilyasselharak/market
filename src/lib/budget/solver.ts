@@ -198,7 +198,7 @@ export function solveBudget<T extends SolverItem>(pool: T[], slots: Slot[], budg
 }
 
 /**
- * Best first; then, in a first pass, each next one shares less than a third of its products with every
+ * Best first; then, in a first pass, each next one shares less than 30 % of its products with every
  * kept one and its main product (heaviest slot) appears at most twice. Later passes relax the rules so
  * the list still fills up when the catalogue is small.
  */
@@ -207,7 +207,7 @@ export function pickDiverse<T extends SolverItem>(sorted: Combination<T>[], max:
   const anchorOf = (c: Combination<T>) => c.lines.reduce((a, l) => (l.slot.weight > a.slot.weight ? l : a), c.lines[0]).item.id;
   const anchors = new Map<string, number>();
   const passes: { limit: number; perAnchor: number }[] = [
-    { limit: 0.34, perAnchor: 2 },
+    { limit: 0.3, perAnchor: 2 },
     { limit: 0.5, perAnchor: 3 },
     { limit: 0.75, perAnchor: Infinity },
     { limit: 0.99, perAnchor: Infinity },

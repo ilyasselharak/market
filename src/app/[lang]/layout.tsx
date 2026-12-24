@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fustat, Zain } from "next/font/google";
+import { Anybody, Readex_Pro } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { VercelAnalytics } from "@/components/vercel-analytics";
 import { I18nProvider } from "@/i18n/client";
@@ -11,10 +11,10 @@ import { getStorefront } from "@/server/queries/storefront";
 import { isHex } from "@/lib/storefront";
 import "../globals.css";
 
-// Zain for headings, Fustat for text; both draw Latin and Arabic. `subsets` only chooses what is
-// preloaded; the Arabic files are fetched by the pages that contain Arabic.
-const display = Zain({ variable: "--font-display", weight: ["800", "900"], subsets: ["latin"], display: "swap" });
-const body = Fustat({ variable: "--font-body", subsets: ["latin"], display: "swap" });
+// Anybody (variable width) for signs and figures; Readex Pro for text, Latin and Arabic alike.
+// Arabic glyphs missing from Anybody fall through to Readex Pro (see the stacks in globals.css).
+const display = Anybody({ variable: "--font-display-face", axes: ["wdth"], subsets: ["latin"], display: "swap" });
+const body = Readex_Pro({ variable: "--font-body", subsets: ["latin", "arabic"], display: "swap" });
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#d8ccf6",
+  themeColor: "#ffe24a",
   width: "device-width",
   initialScale: 1,
 };

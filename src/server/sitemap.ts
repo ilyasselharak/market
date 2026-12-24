@@ -3,10 +3,10 @@ import { getActiveBrands, getSitemapData } from "@/server/queries/catalog";
 import { getSeoSettings } from "@/server/queries/seo";
 import { STATIC_PAGES } from "@/lib/content/pages";
 import { imageUrl } from "@/lib/images";
-import { KIT_SLUGS } from "@/lib/list";
+import { budgetPath, LANDING_AMOUNTS, ROOM_SLUGS } from "@/lib/budget/rooms";
 import { urlFor, type SeoSettings } from "@/lib/seo";
 
-export const SITEMAP_SECTIONS = ["pages", "categories", "products", "brands"] as const;
+export const SITEMAP_SECTIONS = ["pages", "budgets", "categories", "products", "brands"] as const;
 export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];
 
 /** `loc` is the French (default) URL; the Arabic twin is emitted alongside with hreflang links. */
@@ -31,14 +31,15 @@ export async function sitemapEntries(section: SitemapSection): Promise<Entry[]> 
     case "pages":
       return [
         { loc: urlFor("/", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 1 },
-        { loc: urlFor("/liste", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.9 },
-        ...KIT_SLUGS.map((k) => ({ loc: urlFor(`/liste/${k}`, seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.8 })),
         { loc: urlFor("/promotions", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.8 },
         { loc: urlFor("/recherche", seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.6 },
         ...(seo.sitemapIncludeStaticPages
           ? Object.keys(STATIC_PAGES).map((p) => ({ loc: urlFor(`/${p}`, seo), changefreq: "yearly", priority: 0.3 }))
           : []),
       ];
+    case "budgets":
+      // The indexable budget landing pages: common amounts × rooms (/budget/5000/cuisine).
+      return LANDING_AMOUNTS.flatMap((a) => ROOM_SLUGS.map((r) => ({ loc: urlFor(budgetPath(a, r), seo), lastmod: catalogUpdated, changefreq: "daily", priority: 0.85 })));
     case "categories":
       return data.categories
         .filter((c) => !c.noindex && selfCanonical(seo, `/categorie/${c.slug}`, c.canonicalUrl))

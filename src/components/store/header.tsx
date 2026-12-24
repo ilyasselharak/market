@@ -5,7 +5,7 @@ import { CategoryRow } from "@/components/store/category-row";
 import { MobileMenu } from "@/components/store/mobile-menu";
 import { AccountButton } from "@/components/store/account-button";
 import { LanguageSwitch } from "@/components/store/language-switch";
-import { ListLink } from "@/components/store/list-button";
+import { BudgetLink } from "@/components/budget/budget-link";
 import { localName } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
 import { getNavCategories } from "@/server/queries/catalog";
@@ -36,7 +36,7 @@ export async function Header() {
           <div className="ms-auto flex items-center gap-0.5">
             <LanguageSwitch withIcon={false} className="me-1 hidden px-2 py-2 text-[15px] hover:underline sm:inline-flex" />
             <span className="max-sm:hidden"><AccountButton /></span>
-            <ListLink className="mx-1 max-lg:hidden" />
+            <BudgetLink className="mx-1 max-lg:hidden" />
             <CartButton />
           </div>
         </div>

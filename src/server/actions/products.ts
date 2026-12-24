@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { pingIndexNow } from "@/server/indexnow";
 import { api } from "@convex/_generated/api";
 import { deleteImages } from "@convex/lib/cloudinary";
 import { fetchAuthMutation } from "@/lib/convex";
@@ -59,6 +60,7 @@ export async function saveProduct(id: string | null, input: ProductFormInput): P
     await deleteImages(res.removedKeys);
     invalidate(TAGS.catalog);
     revalidatePath("/admin/products");
+    if (data.status === "ACTIVE") pingIndexNow([`/produit/${res.slug}`]);
     return ok({ id: res.id, slug: res.slug });
   } catch (err) {
     return toActionError(err, "saveProduct");

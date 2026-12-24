@@ -9,11 +9,7 @@ import { ProductRail } from "@/components/store/product-card";
 import { RecentlyViewed, TrackRecentlyViewed } from "@/components/store/saved-products";
 import { Price } from "@/components/store/price";
 import { FactTable } from "@/components/store/facts";
-import { FitLine } from "@/components/store/fit";
-import { ListButton } from "@/components/store/list-button";
 import { factsOf } from "@convex/lib/facts";
-import { fitOf } from "@convex/lib/fit";
-import { StandingPhoto } from "@/components/shared/standing-photo";
 import { JsonLd } from "@/components/shared/json-ld";
 import { Link } from "@/i18n/client";
 import { localizePath, localName } from "@/i18n/config";
@@ -22,8 +18,11 @@ import { getDictionary, getLocale } from "@/i18n/server";
 import { getProductBySlug, getRelatedProducts } from "@/server/queries/catalog";
 import { getSettings } from "@/server/queries/settings";
 import { getSeoSettings } from "@/server/queries/seo";
-import { NEEDS, needOf } from "@/lib/list";
-import { getStockCards } from "@/server/queries/storefront";
+import { getBudgetPool } from "@/server/queries/storefront";
+import { getCategoryNames } from "@/server/queries/budget";
+import { GoesWith } from "@/components/budget/goes-with";
+import { budgetAround, roomOfCategory, ROOM_SLOTS } from "@/lib/budget/rooms";
+import { poolFor } from "@/lib/budget/types";
 import { keywordList, productJsonLd, urlFor } from "@/lib/seo";
 import { localizedMetadata } from "@/lib/seo-server";
 import { imageUrl } from "@/lib/images";
@@ -69,13 +68,12 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
   const [product, locale] = await Promise.all([getProductBySlug(slug), getLocale()]);
   if (!product) notFound();
 
-  const [related, settings, seo, t, cards] = await Promise.all([getRelatedProducts(product.id, product.categoryId, product.brandId), getSettings(), getSeoSettings(), getDictionary(locale), getStockCards()]);
+  const [related, settings, seo, t, budgetPool] = await Promise.all([getRelatedProducts(product.id, product.categoryId, product.brandId), getSettings(), getSeoSettings(), getDictionary(locale), getBudgetPool()]);
   const meta = product.seo;
   const ar = locale === "ar";
   const name = localName(locale, product);
   const specs = (Array.isArray(product.specs) ? product.specs : []) as Spec[];
   const off = discountPercent(product.price, product.compareAtPrice);
-  const lowStock = product.stock > 0 && product.stock <= product.lowStockThreshold;
   const freeShipping = settings.freeShippingThreshold > 0 && product.price >= settings.freeShippingThreshold;
   const publicUrl = urlFor(localizePath(locale, `/produit/${product.slug}`), seo);
   const price = (c: number) => formatPrice(c, locale);
@@ -95,15 +93,11 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
   ];
 
   const figures = factsOf(product);
-  const fit = fitOf({ name: product.name, category: product.category?.slug ?? null, facts: figures });
-  const need = needOf({ name: product.name, category: product.category?.slug ?? null });
-  // What else a home needs, at the price level of this product: one model per need, most important first.
-  const rest = NEEDS.filter((n) => n !== need).slice(0, 8).flatMap((n) => {
-    const options = cards.filter((c) => needOf(c) === n).sort((x, y) => x.price - y.price);
-    const own = cards.filter((c) => needOf(c) === need).sort((x, y) => x.price - y.price);
-    const rank = own.length > 1 ? Math.max(0, own.findIndex((c) => c.id === product.id)) / (own.length - 1) : 0.3;
-    return options.length ? [options[Math.round(rank * (options.length - 1))]] : [];
-  }).slice(0, 4);
+  // "Ce qui va avec": the product as the budget search sees it, and the products of its room.
+  const room = product.category ? roomOfCategory(product.category.slug) : null;
+  const asPoolItem = budgetPool.find((p) => p.id === product.id) ?? null;
+  const roomPool = room ? poolFor(budgetPool, ROOM_SLOTS[room].map((s) => s.category)) : [];
+  const categoryNames = room && asPoolItem ? await getCategoryNames(locale) : {};
   const facts = [
     { icon: Truck, label: freeShipping ? t.product.freeDelivery : t.trust.deliveryTitle, hint: freeShipping ? t.trust.deliveryTitle : t.product.deliveryByCity },
     ...(settings.codEnabled ? [{ icon: Wallet, label: t.product.cod, hint: t.trust.codText }] : []),
@@ -151,23 +145,19 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
             <h1 className="display mt-1 text-[1.75rem] leading-[1.14]! sm:text-[2.4rem]">{ar ? name : meta.h1 || name}</h1>
             {short ? <p className="mt-3 leading-7 text-muted-foreground sm:text-[17px]">{short}</p> : null}
 
-            {fit || figures.length ? (
+            {figures.length ? (
               <div className="mt-5 rounded-md bg-pale p-4 sm:p-5">
-                <FitLine fit={fit} className="text-[17px]! font-bold leading-6! [&_svg]:size-5" />
-                {fit ? <p className="mt-0.5 text-sm text-muted-foreground">{t.fit.note}</p> : null}
-                <FactTable facts={figures} label={t.product.mainSpecs} className={cn(fit && "mt-4")} />
+                <FactTable facts={figures} label={t.product.mainSpecs} />
               </div>
             ) : null}
 
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
               <Price price={product.price} compareAtPrice={product.compareAtPrice} size="lg" />
-              {off ? <span dir="ltr" className="price rounded-full bg-fluo px-3 py-1 text-lg font-bold">-{off}%</span> : null}
+              {off ? <span dir="ltr" className="price rounded bg-ink px-2.5 py-1 text-lg font-bold text-ink-foreground">-{off}%</span> : null}
             </div>
             <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]">
               {product.stock <= 0 ? (
                 <span className="font-medium text-destructive">{t.product.outOfStockLong}</span>
-              ) : lowStock ? (
-                <span className="font-medium text-destructive">{fmt(t.product.lowStock, { count: product.stock })}</span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 font-medium text-success-strong"><Check className="size-4.5" strokeWidth={2.5} aria-hidden /> {t.product.inStockReady}</span>
               )}
@@ -180,7 +170,6 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
                 url={publicUrl}
                 product={{ productId: product.id, slug: product.slug, name, price: product.price, imageKey: product.images[0]?.key ?? null, maxQuantity: product.stock }}
               />
-              <ListButton full product={{ slug: product.slug, name: product.name, category: product.category?.slug ?? null }} name={name} className="mt-2.5 h-12 w-full" />
             </div>
 
             <ul className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2" aria-label={t.product.keyFacts}>
@@ -194,6 +183,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
           </div>
         </div>
 
+      </div>
+      {room && asPoolItem ? <div className="mt-10 sm:mt-14"><GoesWith product={asPoolItem} pool={roomPool} defaultAmount={budgetAround(product.price)} categoryNames={categoryNames} /></div> : null}
+      <div className="container-page">
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div className="space-y-12">
             {description ? (
@@ -248,29 +240,6 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/produit
         <section className="container-page py-9 sm:py-14" aria-labelledby="related-title">
           <h2 id="related-title" className="display mb-5 text-[1.7rem] sm:text-[2.2rem]">{t.product.related}</h2>
           <ProductRail products={related} />
-        </section>
-      ) : null}
-      {rest.length ? (
-        <section className="bg-pale py-10 sm:py-14" aria-labelledby="finish-title">
-          <div className="container-page">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-1">
-              <h2 id="finish-title" className="display text-[1.9rem] sm:text-[2.5rem]">{t.list.finishTitle}</h2>
-              <Link href="/liste" className="py-1 text-[15px] font-semibold underline decoration-2 underline-offset-4">{t.list.title}</Link>
-              <p className="w-full text-muted-foreground">{t.list.finishText}</p>
-            </div>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
-              {rest.map((p) => (
-                <li key={p.id} className="relative grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-4 border-t border-foreground/20 py-3">
-                  <span className="block h-18">{p.images[0] ? <StandingPhoto imageKey={p.images[0].key} className="object-center" /> : null}</span>
-                  <span className="min-w-0">
-                    <span className="block font-bold leading-5">{t.list.needs[needOf(p)!]}</span>
-                    <Link href={`/produit/${p.slug}`} className="line-clamp-2 text-sm leading-5 text-muted-foreground after:absolute after:inset-0 hover:underline">{localName(locale, p)}</Link>
-                  </span>
-                  <span className="price whitespace-nowrap font-bold">{price(p.price)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </section>
       ) : null}
       <RecentlyViewed excludeId={product.id} />

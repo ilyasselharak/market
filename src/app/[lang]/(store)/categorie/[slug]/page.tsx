@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageBand } from "@/components/store/page-band";
+import { budgetPath, isRoom } from "@/lib/budget/rooms";
+import { formatPrice } from "@/lib/money";
 import { ProductDescription } from "@/components/store/product-description";
 import { ProductListing } from "@/components/store/product-listing";
 import { Link } from "@/i18n/client";
@@ -64,6 +66,9 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
   const longText = locale === "ar" ? meta.descriptionAr : meta.longDescription;
   const h1 = locale === "ar" ? name : meta.h1 || name;
 
+  // The budget room this category belongs to: links to its combinations (/budget/<amount>/<room>).
+  const roomSlug = category.parent?.slug ?? category.slug;
+  const room = isRoom(roomSlug) && roomSlug !== "toute-la-maison" ? roomSlug : null;
   const crumbs = [
     ...(category.parent ? [{ name: localName(locale, category.parent), path: `/categorie/${category.parent.slug}` }] : []),
     { name, path: `/categorie/${category.slug}` },
@@ -84,6 +89,20 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
           </nav>
         ) : null}
       </PageBand>
+      {room ? (
+        <div className="border-b bg-background">
+          <nav aria-label={t.budget.filterLabel} className="container-page flex items-center gap-3 overflow-x-auto py-3 scrollbar-none">
+            <span className="shrink-0 text-[15px] font-semibold">{t.budget.categoryStrip}</span>
+            <ul dir="ltr" className="flex gap-2">
+              {[2000, 5000, 10000, 20000].map((a) => (
+                <li key={a} className="shrink-0">
+                  <Link href={budgetPath(a, room)} className="price inline-flex h-10 items-center rounded-md border-2 border-ink/15 px-3 text-[15px] font-semibold tabular-nums hover:border-ink hover:bg-fluo">{formatPrice(a * 100, locale)}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      ) : null}
       <div className="container-page pb-12 pt-3">
         <ProductListing result={result} basePath={`/categorie/${category.slug}`} searchParams={sp} />
 
