@@ -78,8 +78,8 @@ export type SeoSettingsValues = {
  * method are left empty because the published policy does not state them yet.
  */
 export const DEFAULT_SEO: SeoSettingsValues = {
-  siteName: "Sembella Home",
-  defaultTitle: "Sembella Home : électroménager au Maroc selon votre budget",
+  siteName: "Market Electro",
+  defaultTitle: "Market Electro : électroménager au Maroc selon votre budget",
   defaultDescription: "Donnez votre budget et la taille du foyer : la liste d'électroménager se compose toute seule, en stock et au prix du jour. Livraison au Maroc, paiement à la réception.",
   defaultKeywords: "",
   canonicalBaseUrl: "",

@@ -10,12 +10,12 @@ export type StaticPage = { title: string; metaTitle?: string; description: strin
  */
 export const STATIC_PAGES: Record<string, StaticPage> = {
   "a-propos": {
-    title: "À propos de Sembella Home",
-    description: "Sembella Home, boutique marocaine d'électroménager : notre mission, nos engagements et notre service.",
+    title: "À propos de Market Electro",
+    description: "Market Electro, boutique marocaine d'électroménager : notre mission, nos engagements et notre service.",
     sections: [
       {
         body: [
-          "Sembella Home est une boutique en ligne d'électroménager au Maroc. Elle part d'une question que tout le monde se pose en s'installant : avec mon budget, qu'est-ce que je peux avoir ? Vous indiquez une somme et le nombre de personnes à la maison, le site compose la liste avec des appareils en stock, et vous la modifiez, la partagez ou la commandez.",
+          "Market Electro est une boutique en ligne d'électroménager au Maroc. Elle part d'une question que tout le monde se pose en s'installant : avec mon budget, qu'est-ce que je peux avoir ? Vous indiquez une somme et le nombre de personnes à la maison, le site compose la liste avec des appareils en stock, et vous la modifiez, la partagez ou la commandez.",
         ],
       },
       {
@@ -69,7 +69,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
 
   contact: {
     title: "Contactez-nous",
-    description: "Contactez le service client Sembella Home par téléphone, WhatsApp ou email.",
+    description: "Contactez le service client Market Electro par téléphone, WhatsApp ou email.",
     sections: [
       {
         body: [
@@ -81,11 +81,11 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
   },
   "conditions-generales": {
     title: "Conditions générales de vente",
-    description: "Conditions générales de vente de la boutique en ligne Sembella Home.",
+    description: "Conditions générales de vente de la boutique en ligne Market Electro.",
     sections: [
-      { heading: "1. Objet", body: ["Les présentes conditions régissent les ventes conclues sur le site Sembella Home entre Sembella Home et toute personne effectuant un achat."] },
+      { heading: "1. Objet", body: ["Les présentes conditions régissent les ventes conclues sur le site Market Electro entre Market Electro et toute personne effectuant un achat."] },
       { heading: "2. Prix", body: ["Les prix sont indiqués en dirhams marocains toutes taxes comprises. Les frais de livraison sont précisés avant la validation de la commande."] },
-      { heading: "3. Commande", body: ["La commande est confirmée par téléphone par notre service client. Sembella Home se réserve le droit d'annuler toute commande en cas d'indisponibilité ou d'informations erronées."] },
+      { heading: "3. Commande", body: ["La commande est confirmée par téléphone par notre service client. Market Electro se réserve le droit d'annuler toute commande en cas d'indisponibilité ou d'informations erronées."] },
       { heading: "4. Paiement", body: ["Le paiement s'effectue en espèces à la livraison."] },
       { heading: "5. Livraison et retours", body: ["Voir la page Livraison & retours."] },
       { heading: "6. Droit applicable", body: ["Les présentes conditions sont soumises au droit marocain, notamment la loi n° 31-08 édictant des mesures de protection du consommateur."] },
@@ -93,7 +93,7 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
   },
   confidentialite: {
     title: "Politique de confidentialité",
-    description: "Comment Sembella Home collecte et protège vos données personnelles.",
+    description: "Comment Market Electro collecte et protège vos données personnelles.",
     sections: [
       {
         body: [
@@ -112,12 +112,12 @@ export const STATIC_PAGES: Record<string, StaticPage> = {
  */
 export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   "a-propos": {
-    title: "من نحن — سمبيلا هوم",
-    description: "سمبيلا هوم، متجر مغربي للأجهزة المنزلية: مهمتنا والتزاماتنا وخدمتنا.",
+    title: "من نحن — ماركت إلكترو",
+    description: "ماركت إلكترو، متجر مغربي للأجهزة المنزلية: مهمتنا والتزاماتنا وخدمتنا.",
     sections: [
       {
         body: [
-          "سمبيلا هوم متجر إلكتروني للأجهزة المنزلية في المغرب. ينطلق من سؤال يطرحه كل من يجهز بيته: ماذا يمكنني أن أشتري بميزانيتي؟ تحدد المبلغ وعدد الأشخاص، فيقترح الموقع لائحة من أجهزة متوفرة، ثم تعدلها أو تشاركها أو تطلبها.",
+          "ماركت إلكترو متجر إلكتروني للأجهزة المنزلية في المغرب. ينطلق من سؤال يطرحه كل من يجهز بيته: ماذا يمكنني أن أشتري بميزانيتي؟ تحدد المبلغ وعدد الأشخاص، فيقترح الموقع لائحة من أجهزة متوفرة، ثم تعدلها أو تشاركها أو تطلبها.",
         ],
       },
       {
@@ -171,7 +171,7 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
 
   contact: {
     title: "اتصلوا بنا",
-    description: "تواصلوا مع خدمة عملاء سمبيلا هوم عبر الهاتف أو واتساب أو البريد الإلكتروني.",
+    description: "تواصلوا مع خدمة عملاء ماركت إلكترو عبر الهاتف أو واتساب أو البريد الإلكتروني.",
     sections: [
       {
         body: [
@@ -183,11 +183,11 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   },
   "conditions-generales": {
     title: "الشروط العامة للبيع",
-    description: "الشروط العامة للبيع في متجر سمبيلا هوم الإلكتروني.",
+    description: "الشروط العامة للبيع في متجر ماركت إلكترو الإلكتروني.",
     sections: [
-      { heading: "1. الموضوع", body: ["تنظم هذه الشروط عمليات البيع المبرمة على موقع سمبيلا هوم بين سمبيلا هوم وكل شخص يقوم بعملية شراء."] },
+      { heading: "1. الموضوع", body: ["تنظم هذه الشروط عمليات البيع المبرمة على موقع ماركت إلكترو بين ماركت إلكترو وكل شخص يقوم بعملية شراء."] },
       { heading: "2. الأسعار", body: ["الأسعار معروضة بالدرهم المغربي شاملة لجميع الضرائب. تُحدَّد مصاريف التوصيل قبل تأكيد الطلب."] },
-      { heading: "3. الطلب", body: ["تؤكد خدمة العملاء الطلب عبر الهاتف. تحتفظ سمبيلا هوم بحق إلغاء أي طلب في حالة عدم توفر المنتج أو عدم صحة المعلومات."] },
+      { heading: "3. الطلب", body: ["تؤكد خدمة العملاء الطلب عبر الهاتف. تحتفظ ماركت إلكترو بحق إلغاء أي طلب في حالة عدم توفر المنتج أو عدم صحة المعلومات."] },
       { heading: "4. الدفع", body: ["يتم الدفع نقداً عند الاستلام."] },
       { heading: "5. التوصيل والإرجاع", body: ["انظروا صفحة التوصيل والإرجاع."] },
       { heading: "6. القانون المطبق", body: ["تخضع هذه الشروط للقانون المغربي، ولا سيما القانون رقم 31.08 القاضي بتحديد تدابير لحماية المستهلك."] },
@@ -195,7 +195,7 @@ export const STATIC_PAGES_AR: Record<keyof typeof STATIC_PAGES, StaticPage> = {
   },
   confidentialite: {
     title: "سياسة الخصوصية",
-    description: "كيف تجمع سمبيلا هوم بياناتكم الشخصية وتحميها.",
+    description: "كيف تجمع ماركت إلكترو بياناتكم الشخصية وتحميها.",
     sections: [
       {
         body: [

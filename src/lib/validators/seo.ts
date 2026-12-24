@@ -10,7 +10,7 @@ const imageKey = z
   .string()
   .optional()
   .nullable()
-  .refine((v) => !v || isLocalImage(v) || v.startsWith("sembella-home/"), "Image invalide.");
+  .refine((v) => !v || isLocalImage(v) || v.startsWith("market-electro/"), "Image invalide.");
 
 export const seoMetaFormSchema = z.object({
   h1: text(120),
@@ -52,7 +52,7 @@ export const seoSettingsFormSchema = z
     defaultTitle: z.string().trim().min(10).max(90),
     defaultDescription: z.string().trim().min(50).max(200),
     defaultKeywords: text(500),
-    canonicalBaseUrl: text(200).refine((v) => !v || /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v.replace(/\/$/, "")), "URL d'origine sans chemin, ex : https://www.sembella-home.ma"),
+    canonicalBaseUrl: text(200).refine((v) => !v || /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(v.replace(/\/$/, "")), "URL d'origine sans chemin, ex : https://www.market-electro.ma"),
     robotsIndex: z.boolean(),
     robotsFollow: z.boolean(),
     ogTitle: text(120),

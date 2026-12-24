@@ -10,7 +10,6 @@ import { ok, toActionError, type ActionResult } from "./result";
 
 const importSchema = z.object({
   ids: z.array(z.string().min(1).max(64)).min(1).max(50),
-  status: z.enum(["DRAFT", "ACTIVE"]),
 });
 
 export async function importElectroDarnaProducts(input: z.input<typeof importSchema>): Promise<ActionResult<{ created: number; skipped: number; failed: string[] }>> {

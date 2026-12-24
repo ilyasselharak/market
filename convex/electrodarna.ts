@@ -1,6 +1,6 @@
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
-import type { Doc, Id } from "./_generated/dataModel";
+import type { Id } from "./_generated/dataModel";
 import { action, internalAction, internalMutation, internalQuery, type ActionCtx, type MutationCtx } from "./_generated/server";
 import { requireStaff } from "./lib/auth";
 import { deleteImages, uploadFromUrl, type CloudinaryUpload } from "./lib/cloudinary";
@@ -8,6 +8,7 @@ import { fail } from "./lib/errors";
 import { splitSpecs } from "./lib/description";
 import { buildSearchText } from "./lib/products";
 import { slugify } from "./lib/slug";
+import { categorySlugFor } from "./lib/categoryRules";
 import { logMovement } from "./products";
 
 /**
@@ -70,61 +71,17 @@ function warrantyMonths(text: string | null) {
 
 
 // ── Category matching ──────────────────────────────────────
-// Electro Darna's categories are broad ("Gros Electromenager"); the product
-// name says more, so it is checked first. Then Darna's category (slugified,
-// with aliases). A category still missing is created as a top-level one.
-
-const NAME_RULES: [RegExp, string][] = [
-  [/cong[ée]lateur/i, "congelateurs"],
-  [/am[ée]ricain|side[- ]by[- ]side/i, "refrigerateurs"],
-  [/r[ée]f[rg][ie]g[ée]?rateur|frigo|mini[- ]?bar|no[- ]?frost|\bref\b|\bdp\s?\d{3}\b|\b2 portes\b/i, "refrigerateurs"],
-  [/lave[- ]vaisselle/i, "lave-vaisselle"],
-  [/machine [àa] laver|lave[- ]linge|s[ée]che[- ]linge|ecobubble|\bmal\b|\bww\d|\b\d{1,2}\s?kg\b.*\b(?:tr|tours?|1[0-6]00|inverter)\b/i, "machines-a-laver"],
-  [/micro[- ]?ondes?/i, "micro-ondes"],
-  [/cuisini[èe]re|plaque de cuisson|r[ée]chaud|\bhotte\b/i, "plaques-de-cuisson"],
-  [/friteuse|air ?fryer/i, "friteuses-sans-huile"],
-  [/panini|grill|plancha/i, "paninis-grills"],
-  [/p[ée]trin/i, "petrins-machines-a-pates"],
-  [/ventilateur|air cooler|rafra[iî]chisseur/i, "ventilateurs"],
-  [/blender|mixeur|batteur/i, "blenders-mixeurs"],
-  [/\bfours?\b/i, "fours"],
-  [/t[ée]l[ée]vis|\bsmart tv\b|\btv\b|\bled\b.*pouces|pouces/i, "televiseurs"],
-  [/climatiseur|climatisation|\bsplit\b/i, "climatiseurs"],
-  [/chauffe[- ]?eau|chauffe[- ]bain/i, "chauffe-eau"],
-  [/chauffage|radiateur|\bpo[êe]le\b|convecteur|mdfa|مدفأة/i, "chauffages"],
-  [/distributeur d.eau|fontaine [àa] eau/i, "cafe-boissons"],
-];
-
-const CATEGORY_ALIASES: Record<string, string> = {
-  televisions: "televiseurs",
-  "four-cuisson": "cuisson",
-  congelateur: "congelateurs",
-};
+// Rules in lib/categoryRules.ts (product name first, then Electro Darna's category).
+// The import NEVER creates a category: a product whose category does not exist here stays
+// without one (in Draft) until it is placed by hand in Admin → Produits.
 
 async function categoryBySlug(ctx: MutationCtx, slug: string) {
   return (await ctx.db.query("categories").withIndex("by_slug", (q) => q.eq("slug", slug)).first())?._id;
 }
 
 async function resolveCategory(ctx: MutationCtx, p: Pick<RemoteProduct, "name" | "category" | "categoryName">): Promise<Id<"categories"> | undefined> {
-  for (const [re, slug] of NAME_RULES) {
-    if (!re.test(p.name)) continue;
-    const id = await categoryBySlug(ctx, slug);
-    if (id) return id;
-  }
-  const label = (p.categoryName || p.category || "").trim();
-  if (!label) return undefined;
-  const raw = slugify(label);
-  const slug = CATEGORY_ALIASES[raw] ?? raw;
-  const existing = await categoryBySlug(ctx, slug);
-  if (existing) return existing;
-  const last = await ctx.db.query("categories").withIndex("by_parent", (q) => q.eq("parentId", undefined)).collect();
-  return ctx.db.insert("categories", {
-    name: label.charAt(0).toUpperCase() + label.slice(1),
-    slug,
-    position: last.reduce((m, c) => Math.max(m, c.position), 0) + 1,
-    isActive: true,
-    updatedAt: Date.now(),
-  });
+  const slug = categorySlugFor(p.name, p.categoryName || p.category);
+  return slug ? categoryBySlug(ctx, slug) : undefined;
 }
 
 /** Puts already-cloned products into a category (for clones made before matching improved). */
@@ -155,45 +112,6 @@ export const applyCategories = internalMutation({
   },
 });
 
-/**
- * One-time cleanup for products cloned before these improvements:
- * moves products out of the catch-all "gros-electromenager" when their name
- * now matches a category, and turns "Label : value" description lines into specs.
- *   npx convex run electrodarna:tidyClones
- */
-export const tidyClones = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const fallback = await categoryBySlug(ctx, "gros-electromenager");
-    let moved = 0;
-    let withSpecs = 0;
-    for (const product of await ctx.db.query("products").collect()) {
-      if (!product.sourceId) continue;
-      const patch: Partial<Doc<"products">> = {};
-      if (fallback && product.categoryId === fallback) {
-        for (const [re, slug] of NAME_RULES) {
-          if (!re.test(product.name)) continue;
-          const id = await categoryBySlug(ctx, slug);
-          if (id) { patch.categoryId = id; moved++; break; }
-        }
-      }
-      if (!product.specs.length && product.description) {
-        const text = splitSpecs(product.description);
-        if (text.specs.length) { patch.specs = text.specs; patch.description = text.description; withSpecs++; }
-      }
-      if (Object.keys(patch).length) {
-        const next = { ...product, ...patch };
-        await ctx.db.patch(product._id, { ...patch, searchText: await buildSearchText(ctx, next), updatedAt: Date.now() });
-      }
-    }
-    // The catch-all disappears once nothing is left in it.
-    if (fallback && !(await ctx.db.query("products").withIndex("by_category", (q) => q.eq("categoryId", fallback)).first())) {
-      await ctx.db.delete(fallback);
-    }
-    return { moved, withSpecs };
-  },
-});
-
 // ── Browse ─────────────────────────────────────────────────
 
 /** Remote catalog for the admin page. */
@@ -216,7 +134,7 @@ export const createClone = internalMutation({
   args: {
     remote: v.any(),
     images: v.array(v.object({ key: v.string(), width: v.number(), height: v.number(), size: v.number(), mimeType: v.string() })),
-    status: v.union(v.literal("DRAFT"), v.literal("ACTIVE")),
+    status: v.literal("DRAFT"),
     userId: v.string(),
     userName: v.string(),
   },
@@ -274,7 +192,7 @@ export const createClone = internalMutation({
 async function cloneProducts(
   ctx: ActionCtx,
   ids: string[],
-  status: "DRAFT" | "ACTIVE",
+  status: "DRAFT",
   user: { id: string; name: string },
 ): Promise<{ created: number; skipped: number; failed: string[] }> {
   const remote = await fetchByIds(ids);
@@ -313,27 +231,28 @@ async function cloneProducts(
   return { created, skipped, failed };
 }
 
+/** Imported products always arrive as DRAFT: the shop checks the category, price and texts, then publishes. */
 export const importProducts = action({
-  args: { ids: v.array(v.string()), status: v.union(v.literal("DRAFT"), v.literal("ACTIVE")) },
-  handler: async (ctx, { ids, status }): Promise<{ created: number; skipped: number; failed: string[] }> => {
+  args: { ids: v.array(v.string()) },
+  handler: async (ctx, { ids }): Promise<{ created: number; skipped: number; failed: string[] }> => {
     const user = await requireStaff(ctx);
     if (!ids.length || ids.length > 50) fail("Sélectionnez entre 1 et 50 produits.");
-    return cloneProducts(ctx, ids, status, user);
+    return cloneProducts(ctx, ids, "DRAFT", user);
   },
 });
 
 // Bulk import from the terminal (e.g. to fill a new store):
-//   npx convex run electrodarna:importFromCli '{"limit":40,"status":"ACTIVE"}'
-// Skips products already cloned; run again to import the next batch.
+//   npx convex run electrodarna:importFromCli '{"limit":40}'
+// Skips products already cloned; run again to import the next batch. Always DRAFT.
 export const importFromCli = internalAction({
-  args: { limit: v.optional(v.number()), status: v.optional(v.union(v.literal("DRAFT"), v.literal("ACTIVE"))) },
-  handler: async (ctx, { limit, status }): Promise<{ created: number; skipped: number; failed: string[]; remaining: number }> => {
+  args: { limit: v.optional(v.number()) },
+  handler: async (ctx, { limit }): Promise<{ created: number; skipped: number; failed: string[]; remaining: number }> => {
     const all = await callFeed();
     const linked = new Set((await ctx.runQuery(internal.electrodarna.linkedIds, {})).map((l) => l.sourceId));
     const todo = all.filter((p) => !linked.has(p.id)).map((p) => p.id);
     const batch = todo.slice(0, Math.min(Math.max(limit ?? 20, 1), 50));
     if (!batch.length) return { created: 0, skipped: 0, failed: [], remaining: 0 };
-    const res = await cloneProducts(ctx, batch, status ?? "ACTIVE", { id: "cli", name: "Import terminal" });
+    const res = await cloneProducts(ctx, batch, "DRAFT", { id: "cli", name: "Import terminal" });
     return { ...res, remaining: todo.length - batch.length };
   },
 });

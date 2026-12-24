@@ -3,7 +3,7 @@ import type { MutationCtx, QueryCtx } from "../_generated/server";
 
 /** Contact details are unknown until Admin → Paramètres is filled: empty values are hidden on the site. */
 export const DEFAULT_SETTINGS = {
-  storeName: "Sembella Home",
+  storeName: "Market Electro",
   tagline: "La maison équipée, au budget près",
   phone: "",
   whatsapp: "",

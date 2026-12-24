@@ -159,8 +159,8 @@ export function ProductForm({ productId, initial, categories, brands }: { produc
               <Field label="Méta-description" error={errors.metaDescription?.message} hint={`${(metaDescription ?? "").length}/170`}><Textarea rows={3} {...register("metaDescription")} /></Field>
               <div className="rounded-xl border bg-background p-4">
                 <p className="text-xs text-muted-foreground">Aperçu Google</p>
-                <p className="mt-1 truncate text-lg text-[#1a0dab] dark:text-[#8ab4f8]">{metaTitle || `${name || "Nom du produit"} — Prix Maroc`} | Sembella Home</p>
-                <p className="truncate text-xs text-[#006621] dark:text-[#bdc1c6]">sembella-home.ma › produit › {slug}</p>
+                <p className="mt-1 truncate text-lg text-[#1a0dab] dark:text-[#8ab4f8]">{metaTitle || `${name || "Nom du produit"} — Prix Maroc`} | Market Electro</p>
+                <p className="truncate text-xs text-[#006621] dark:text-[#bdc1c6]">market-electro.ma › produit › {slug}</p>
                 <p className="line-clamp-2 text-sm text-muted-foreground">{metaDescription || shortDescription || "La description sera générée automatiquement à partir du résumé et du prix."}</p>
               </div>
             </CardContent>

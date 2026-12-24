@@ -119,7 +119,7 @@ export function SeoSettingsForm({ initial, canEdit, envSiteUrl }: { initial: Seo
                 {text("defaultTitleAr", "Titre SEO du site — arabe", { counter: [SEO_LIMITS.titleMin, SEO_LIMITS.titleMax], dir: "rtl", hint: "Pages /ar. Vide = titre français." })}
                 {text("defaultDescriptionAr", "Méta-description par défaut — arabe", { rows: 3, counter: [SEO_LIMITS.descMin, SEO_LIMITS.descMax], dir: "rtl" })}
                 {text("defaultKeywordsAr", "Mots-clés par défaut — arabe", { dir: "rtl", hint: "Arabe et darija, séparés par des virgules." })}
-                {text("canonicalBaseUrl", "URL canonique du site", { placeholder: envSiteUrl || "https://www.sembella-home.ma", hint: `Origine utilisée dans les URL canoniques, le sitemap et le JSON-LD. Vide = NEXT_PUBLIC_SITE_URL (${envSiteUrl || "non défini"}).` })}
+                {text("canonicalBaseUrl", "URL canonique du site", { placeholder: envSiteUrl || "https://www.market-electro.ma", hint: `Origine utilisée dans les URL canoniques, le sitemap et le JSON-LD. Vide = NEXT_PUBLIC_SITE_URL (${envSiteUrl || "non défini"}).` })}
               </CardContent>
             </Card>
             <Card>
@@ -139,7 +139,7 @@ export function SeoSettingsForm({ initial, canEdit, envSiteUrl }: { initial: Seo
                 {text("homeDescription", "Méta-description de l'accueil", { rows: 3, counter: [SEO_LIMITS.descMin, SEO_LIMITS.descMax] })}
                 {text("homeKeywords", "Mots-clés de l'accueil")}
                 {text("homeH1", "Titre H1 de l'accueil", { placeholder: "Tout l'électroménager, livré à votre porte." })}
-                {text("homeSeoHeading", "Titre du bloc texte SEO (bas de page)", { placeholder: "Sembella Home, votre spécialiste de l'électroménager au Maroc" })}
+                {text("homeSeoHeading", "Titre du bloc texte SEO (bas de page)", { placeholder: "Market Electro, votre spécialiste de l'électroménager au Maroc" })}
                 {text("homeSeoText", "Texte SEO (bas de page)", { rows: 8, hint: "Paragraphes séparés par une ligne vide. Vide = texte actuel." })}
                 {text("homeOgTitle", "Titre Open Graph de l'accueil")}
                 {text("homeOgDescription", "Description Open Graph de l'accueil", { rows: 2 })}
@@ -169,7 +169,7 @@ export function SeoSettingsForm({ initial, canEdit, envSiteUrl }: { initial: Seo
                 {text("ogDescription", "Description Open Graph par défaut", { rows: 2 })}
                 {text("ogTitleAr", "Titre Open Graph par défaut — arabe", { dir: "rtl" })}
                 {text("ogDescriptionAr", "Description Open Graph par défaut — arabe", { rows: 2, dir: "rtl" })}
-                {image("ogImageKey", "Image Open Graph par défaut (1200×630)", "Vide = visuel Sembella Home généré automatiquement.")}
+                {image("ogImageKey", "Image Open Graph par défaut (1200×630)", "Vide = visuel Market Electro généré automatiquement.")}
                 {image("socialImageKey", "Image de partage Twitter/X par défaut", "Vide = image Open Graph.")}
               </CardContent>
             </Card>

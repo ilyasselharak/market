@@ -232,7 +232,7 @@ export function StorefrontForm({ initial, disabled }: { initial: State; disabled
       <Card>
         <CardHeader>
           <CardTitle>Couleurs de la marque</CardTitle>
-          <CardDescription>Laisser vide pour garder les couleurs Sembella Home (cacao #4A2617, encre #2F1A12).</CardDescription>
+          <CardDescription>Laisser vide pour garder les couleurs Market Electro (cacao #4A2617, encre #2F1A12).</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">

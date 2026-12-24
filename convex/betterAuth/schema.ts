@@ -1,6 +1,6 @@
 /**
  * Better Auth tables (local install of @convex-dev/better-auth).
- * Mirrors the @convex-dev/better-auth 0.13 schema (src/component/schema.ts), plus Sembella Home's `role` and `phone` user fields.
+ * Mirrors the @convex-dev/better-auth 0.13 schema (src/component/schema.ts), plus Market Electro's `role` and `phone` user fields.
  */
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";

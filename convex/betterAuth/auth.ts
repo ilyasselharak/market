@@ -8,6 +8,7 @@ import { components } from "../_generated/api";
 import type { DataModel } from "../_generated/dataModel";
 import authConfig from "../auth.config";
 import schema from "./schema";
+import { forbiddenUserField, trustedOriginsFrom } from "../lib/roleGuard";
 
 export const authComponent = createClient<DataModel, typeof schema>(components.betterAuth, {
   local: { schema },
@@ -23,6 +24,9 @@ const tooMany = () => new APIError("TOO_MANY_REQUESTS", { message: "Trop de tent
  */
 const guard = (ctx: GenericCtx<DataModel>) => ({
   before: createAuthMiddleware(async (c) => {
+    // The role (and other server-only fields) can never come from the browser.
+    const forbidden = forbiddenUserField(c.path, c.body);
+    if (forbidden) throw new APIError("FORBIDDEN", { message: `Champ non autorisé : ${forbidden}` });
     if (c.path === "/sign-up/email" || c.path === "/update-user") {
       // Better Auth has no maximum length: huge names would make the admin user list unreadable.
       if (Object.values((c.body ?? {}) as Record<string, unknown>).some((x) => typeof x === "string" && x.length > 200)) throw new APIError("BAD_REQUEST", { message: "Champ trop long" });
@@ -38,13 +42,13 @@ const guard = (ctx: GenericCtx<DataModel>) => ({
 
 export const createAuthOptions = (ctx: GenericCtx<DataModel>) =>
   ({
-    appName: "Sembella Home",
+    appName: "Market Electro",
     baseURL: process.env.SITE_URL,
     secret: process.env.BETTER_AUTH_SECRET,
-    trustedOrigins: [
-      process.env.SITE_URL!,
-      ...(process.env.EXTRA_TRUSTED_ORIGINS?.split(",").map((o) => o.trim()).filter(Boolean) ?? []),
-    ].filter(Boolean),
+    // SITE_URL must be the real public domain in production (https://www.…): with localhost left
+    // there, the browser's Origin is refused and nobody can sign up. Extra origins (www and bare
+    // domain, a preview URL) go in EXTRA_TRUSTED_ORIGINS, comma-separated.
+    trustedOrigins: trustedOriginsFrom(process.env.SITE_URL, process.env.EXTRA_TRUSTED_ORIGINS),
     database: authComponent.adapter(ctx),
     emailAndPassword: { enabled: true, minPasswordLength: 8, autoSignIn: true },
     user: {

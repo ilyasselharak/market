@@ -98,7 +98,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/[lang]/adm
               {order.user ? <p className="text-xs text-muted-foreground">Compte : {order.user.email}</p> : <p className="text-xs text-muted-foreground">Commande invité</p>}
               <div className="flex gap-2 pt-2">
                 <a href={`tel:${order.phone}`} className="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium hover:bg-muted"><Phone className="size-4" /> Appeler</a>
-                <a href={`https://wa.me/${waPhone}?text=${encodeURIComponent(`Bonjour ${order.fullName}, Sembella Home vous contacte au sujet de votre commande ${order.number}.`)}`} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium text-[#128C7E] hover:bg-muted"><MessageCircle className="size-4" /> WhatsApp</a>
+                <a href={`https://wa.me/${waPhone}?text=${encodeURIComponent(`Bonjour ${order.fullName}, Market Electro vous contacte au sujet de votre commande ${order.number}.`)}`} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2 text-sm font-medium text-[#128C7E] hover:bg-muted"><MessageCircle className="size-4" /> WhatsApp</a>
               </div>
             </CardContent>
           </Card>

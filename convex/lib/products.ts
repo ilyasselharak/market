@@ -1,7 +1,6 @@
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import { factsOf } from "./facts";
-import { fitOf } from "./fit";
 
 type Ctx = QueryCtx | MutationCtx;
 
@@ -52,7 +51,6 @@ export function makeCardLoader(ctx: Ctx) {
       brand: brand ? { name: brand.name, slug: brand.slug } : null,
       category: category?.slug ?? null,
       facts,
-      fit: fitOf({ name: p.name, category: category?.slug ?? null, facts }),
       images: p.images.slice(0, 2).map((i) => ({ key: i.key, alt: i.alt ?? null, altAr: i.altAr ?? null, width: i.width ?? null, height: i.height ?? null })),
     };
   };

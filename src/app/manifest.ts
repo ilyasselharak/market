@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Sembella Home, électroménager au Maroc",
-    short_name: "Sembella Home",
+    name: "Market Electro, électroménager au Maroc",
+    short_name: "Market Electro",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

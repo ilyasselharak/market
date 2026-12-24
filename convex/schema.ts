@@ -1,7 +1,7 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
-// Sembella Home data model. Prices are integers in centimes (MAD × 100).
+// Market Electro data model. Prices are integers in centimes (MAD × 100).
 // Users, sessions and accounts live in the Better Auth component (convex/betterAuth).
 
 export const productStatus = v.union(v.literal("DRAFT"), v.literal("ACTIVE"), v.literal("ARCHIVED"));
@@ -289,6 +289,8 @@ export default defineSchema({
     /** Electro Darna product id this product was cloned from (stock synced from it). */
     sourceId: v.optional(v.string()),
     sourceSyncedAt: v.optional(v.number()),
+    /** LOCAL demo data seeded from Electro Darna's public storefront (catalogImport:demoSeed). Never in production. */
+    demoSeed: v.optional(v.boolean()),
     /** Lower-cased name + sku + brand + category, for search. */
     searchText: v.string(),
     updatedAt: v.number(),
@@ -325,6 +327,24 @@ export default defineSchema({
     .index("by_status", ["status"])
     .index("by_user", ["userId"])
     .index("by_phone", ["phone"]),
+
+  /**
+   * Texts of a budget landing page /budget/<amount>/<room> (Admin → Pages budget).
+   * Every field is optional: empty = the text generated from the amount and the room.
+   */
+  budgetPages: defineTable({
+    amount: v.number(),
+    room: v.string(),
+    title: v.optional(v.string()),
+    titleAr: v.optional(v.string()),
+    metaDescription: v.optional(v.string()),
+    metaDescriptionAr: v.optional(v.string()),
+    h1: v.optional(v.string()),
+    h1Ar: v.optional(v.string()),
+    intro: v.optional(v.string()),
+    introAr: v.optional(v.string()),
+    updatedAt: v.number(),
+  }).index("by_amount_room", ["amount", "room"]),
 
   /** Store-wide (no categoryId) or category-wide FAQ entries, shown on product pages. */
   faqs: defineTable({

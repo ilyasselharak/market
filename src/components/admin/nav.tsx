@@ -49,7 +49,7 @@ export function AdminNav({ pendingOrders, isAdmin, onNavigate }: { pendingOrders
         <Link href="/" target="_blank" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
           <ExternalLink className="size-4.5" /> Voir la boutique
         </Link>
-        <span className="flex items-center gap-3 px-3 py-2 text-xs text-muted-foreground"><Boxes className="size-4" /> Sembella Home Admin</span>
+        <span className="flex items-center gap-3 px-3 py-2 text-xs text-muted-foreground"><Boxes className="size-4" /> Market Electro Admin</span>
       </div>
     </nav>
   );

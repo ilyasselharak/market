@@ -36,7 +36,6 @@ export function RemoteCatalog({ products, linked }: { products: RemoteProduct[];
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("available");
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [status, setStatus] = useState<"DRAFT" | "ACTIVE">("DRAFT");
   const [pending, start] = useTransition();
 
   const rows = useMemo(() => {
@@ -67,7 +66,7 @@ export function RemoteCatalog({ products, linked }: { products: RemoteProduct[];
         toast.error(`${MAX_PER_IMPORT} produits maximum par clonage.`);
         return;
       }
-      const res = await importElectroDarnaProducts({ ids, status });
+      const res = await importElectroDarnaProducts({ ids });
       if (!res.ok) {
         toast.error(res.error);
         return;
@@ -104,13 +103,7 @@ export function RemoteCatalog({ products, linked }: { products: RemoteProduct[];
         <span className="me-auto text-muted-foreground">
           {rows.length} produit(s) · {Object.keys(linked).length} déjà cloné(s){selected.size ? ` · ${selected.size} sélectionné(s)` : ""}
         </span>
-        <Select value={status} onValueChange={(v) => setStatus(v as "DRAFT" | "ACTIVE")}>
-          <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="DRAFT">Cloner en brouillon</SelectItem>
-            <SelectItem value="ACTIVE">Cloner et publier</SelectItem>
-          </SelectContent>
-        </Select>
+        <span className="text-xs text-muted-foreground">Importés en brouillon, à vérifier puis publier.</span>
         <Button disabled={pending || selected.size === 0} onClick={() => clone([...selected])}>
           {pending ? <Loader2 className="animate-spin" /> : <CopyPlus />} Cloner la sélection
         </Button>

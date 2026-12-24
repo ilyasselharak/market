@@ -5,7 +5,7 @@ import { requireStaffPage } from "@/lib/session";
 import { countPendingOrders } from "@/server/queries/admin";
 
 export const metadata: Metadata = {
-  title: { default: "Administration", template: "%s · Admin Sembella Home" },
+  title: { default: "Administration", template: "%s · Admin Market Electro" },
   robots: { index: false, follow: false },
 };
 

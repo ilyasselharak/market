@@ -397,8 +397,33 @@ export const storefront = query({
 
 export { categoryOut, brandOut };
 
-/** Every product that can be bought now, as a card: what the list builder chooses from. */
-export const listItems = query({
+/**
+ * Pool of the budget search: every ACTIVE product in stock with a price, in a compact shape.
+ * The solver (src/lib/budget) runs on the server for the first render and in the browser afterwards.
+ */
+export const budgetPool = query({
   args: {},
-  handler: async (ctx) => Promise.all((await activeProducts(ctx)).filter((p) => p.stock > 0 && p.images.length).map(makeCardLoader(ctx))),
+  handler: async (ctx) => {
+    const cats = new Map((await ctx.db.query("categories").collect()).filter((c) => c.isActive).map((c) => [c._id as string, c]));
+    const brands = new Map((await ctx.db.query("brands").collect()).map((b) => [b._id as string, b]));
+    return (await activeProducts(ctx))
+      .filter((p) => p.stock > 0 && p.price > 0 && p.categoryId && cats.has(p.categoryId))
+      .map((p) => {
+        const cat = cats.get(p.categoryId!)!;
+        const img = p.images[0];
+        return {
+          id: p._id as string,
+          slug: p.slug,
+          name: p.name,
+          nameAr: p.nameAr ?? null,
+          price: p.price,
+          compareAtPrice: p.compareAtPrice ?? null,
+          category: cat.slug,
+          brand: p.brandId ? (brands.get(p.brandId)?.name ?? null) : null,
+          inStock: p.stock > 0,
+          image: img ? { key: img.key, alt: img.alt ?? null } : null,
+          salesCount: p.salesCount,
+        };
+      });
+  },
 });

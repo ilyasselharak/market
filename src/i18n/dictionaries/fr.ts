@@ -8,9 +8,9 @@ export const fr = {
     switchToLabel: "Afficher le site en arabe",
   },
   brand: {
-    name: "Sembella Home",
+    name: "Market Electro",
     tagline: "La maison équipée, au budget près",
-    homeLabel: "Sembella Home, accueil",
+    homeLabel: "Market Electro, accueil",
   },
   common: {
     home: "Accueil",
@@ -171,8 +171,8 @@ export const fr = {
     brandTitle: "{name} : appareils et prix au Maroc",
     brandDescription: "Les appareils {name} vendus par {site} : prix en dirhams, stock et taille de foyer conseillée. Livraison au Maroc, paiement à la réception.",
     promotionsMetaTitle: "Électroménager en promotion au Maroc",
-    promotionsMetaDescription: "Les appareils à prix réduit chez Sembella Home : l'ancien prix, le nouveau et la différence. Livraison partout au Maroc, paiement à la réception.",
-    allProductsMetaDescription: "Tout le catalogue Sembella Home, du réchaud au réfrigérateur familial : filtrez par budget, marque et disponibilité.",
+    promotionsMetaDescription: "Les appareils à prix réduit chez Market Electro : l'ancien prix, le nouveau et la différence. Livraison partout au Maroc, paiement à la réception.",
+    allProductsMetaDescription: "Tout le catalogue Market Electro, du réchaud au réfrigérateur familial : filtrez par budget, marque et disponibilité.",
     allProductsMetaTitle: "Tout l'électroménager en stock",
     pageSuffix: "Page {n}",
     budget: "Budget",
@@ -184,7 +184,7 @@ export const fr = {
     browseAll: "Voir tous les produits",
   },
   home: {
-    metaDescription: "Donnez votre budget et la taille du foyer : Sembella Home compose la liste d'électroménager de la maison. Livraison partout au Maroc, paiement à la réception.",
+    metaDescription: "Donnez votre budget et la taille du foyer : Market Electro compose la liste d'électroménager de la maison. Livraison partout au Maroc, paiement à la réception.",
     heroTitle: "Équipez la maison sans dépasser votre budget",
     heroText: "Dites combien vous êtes et combien vous voulez mettre. La liste se remplit avec de vrais appareils en stock, à la bonne taille et à leur prix du jour.",
     kitsTitle: "Des listes déjà prêtes",
@@ -217,9 +217,9 @@ export const fr = {
     serviceCall: "Appeler",
     serviceTrack: "Suivre une commande",
     whatsappCta: "Écrire sur WhatsApp",
-    whatsappGreeting: "Bonjour Sembella Home, j'ai besoin d'un conseil.",
+    whatsappGreeting: "Bonjour Market Electro, j'ai besoin d'un conseil.",
     seoTitle: "Acheter son électroménager au Maroc avec un budget clair",
-    seoText1: "Équiper une maison, ce n'est pas acheter un appareil mais dix, et c'est le total qui compte. Sembella Home part donc de votre budget : vous indiquez combien vous êtes, la liste propose un réfrigérateur, de quoi cuisiner, laver et se chauffer aux bonnes tailles, et le total reste sous la somme que vous avez fixée. Chaque ligne se change en un geste.",
+    seoText1: "Équiper une maison, ce n'est pas acheter un appareil mais dix, et c'est le total qui compte. Market Electro part donc de votre budget : vous indiquez combien vous êtes, la liste propose un réfrigérateur, de quoi cuisiner, laver et se chauffer aux bonnes tailles, et le total reste sous la somme que vous avez fixée. Chaque ligne se change en un geste.",
     seoText2: "Les tailles conseillées viennent des chiffres des appareils : litres, kilos, BTU, pouces. Quand un chiffre n'est pas connu, nous ne l'inventons pas. La livraison couvre tout le Maroc, les frais de votre ville s'affichent avant de confirmer, et vous payez en espèces à la réception.",
   },
   list: {
@@ -455,7 +455,7 @@ export const fr = {
   },
   track: {
     title: "Suivre ma commande",
-    description: "Suivez votre commande Sembella Home avec son numéro et votre téléphone.",
+    description: "Suivez votre commande Market Electro avec son numéro et votre téléphone.",
     number: "N° de commande",
     phone: "Téléphone",
     search: "Rechercher",

@@ -43,7 +43,7 @@ function orderNumber() {
   const date = `${String(d.getUTCFullYear()).slice(2)}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
   let suffix = "";
   for (let i = 0; i < 4; i++) suffix += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-  return `SH${date}-${suffix}`;
+  return `ME${date}-${suffix}`;
 }
 
 /** Public checkout. Runs as one transaction: prices and stock are read and written atomically. */

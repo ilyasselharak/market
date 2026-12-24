@@ -1,6 +1,6 @@
 import type { OrderStatus } from "@/lib/types";
 
-export const SITE_NAME = "Sembella Home";
+export const SITE_NAME = "Market Electro";
 
 /** Main Moroccan cities offered at checkout (free text is also accepted). */
 export const MOROCCAN_CITIES = [
