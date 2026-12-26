@@ -1,4 +1,5 @@
 import { v } from "convex/values";
+import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import { currentUser, requireStaff } from "./lib/auth";
@@ -129,6 +130,7 @@ export const create = mutation({
       await ctx.db.patch(p._id, { stock, salesCount: p.salesCount + q });
       await logMovement(ctx, { productId: p._id, delta: -q, stockAfter: stock, reason: "SALE", orderId, note: `Commande ${number}` });
     }
+    await ctx.scheduler.runAfter(0, internal.darnaOrders.send, { orderId });
     return { number, accessToken };
   },
 });

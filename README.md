@@ -98,6 +98,13 @@ lists the remote catalog. Imported products always arrive as **DRAFT**, so you c
 them yourself. The import never creates categories: it matches existing ones through
 `categoryRules.ts`. A cron syncs stock every 15 minutes and never changes your prices.
 
+## Orders sent to Electro Darna
+
+With `ELECTRODARNA_ORDERS_URL` and `ELECTRODARNA_ORDERS_KEY` set in the Convex env, every new order is
+also sent to the Electro Darna admin (`convex/darnaOrders.ts`), with new tries for about 39 hours if it cannot
+be reached. For orders placed before the keys were set (safe to repeat, `since` in milliseconds):
+`npx convex run --prod darnaOrders:resend '{"since": 1798250000000}'`.
+
 ## Production environment variables
 
 Next.js side (hosting provider):
@@ -119,6 +126,8 @@ Convex side (`npx convex env set --prod NAME value`):
 | `EXTRA_TRUSTED_ORIGINS` | optional, comma-separated (e.g. the domain without `www`) |
 | `ELECTRODARNA_API_URL` | Electro Darna's `https://<deployment>.convex.site` |
 | `ELECTRODARNA_API_KEY` | the catalog share key, from the Electro Darna owner |
+| `ELECTRODARNA_ORDERS_URL` | full URL that receives new orders: `https://<deployment>.convex.site/api/site-orders` |
+| `ELECTRODARNA_ORDERS_KEY` | this shop's own orders key, from the Electro Darna owner |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | same as above |
 
 Never set `ALLOW_DEMO_SEED` in production.
